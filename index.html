@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ハノイの塔 - パズルゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🗼 ハノイの塔</h1>
+            <p class="subtitle">すべてのリングを右の棒に移動させよう！</p>
+        </header>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h3>📖 ルール</h3>
+                <ul>
+                    <li>1回に1つのリングだけ移動できます</li>
+                    <li>大きなリングの上に小さなリングを置きます</li>
+                    <li>すべてのリングを右の棒に移動させるとクリア！</li>
+                </ul>
+            </div>
+            <div class="stats-section">
+                <div class="stat">
+                    <span class="stat-label">難易度:</span>
+                    <select id="difficultySelect" onchange="changeDifficulty(this.value)">
+                        <option value="3">初級（3個）</option>
+                        <option value="4">中級（4個）</option>
+                        <option value="5">上級（5個）</option>
+                    </select>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">移動回数:</span>
+                    <span id="moveCount" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">最小移動数:</span>
+                    <span id="minMoves" class="stat-value">7</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="towers-container">
+                <div class="tower" id="tower0">
+                    <div class="tower-label">棒1</div>
+                    <div class="tower-base"></div>
+                    <div class="discs" id="discs0"></div>
+                </div>
+                <div class="tower" id="tower1">
+                    <div class="tower-label">棒2</div>
+                    <div class="tower-base"></div>
+                    <div class="discs" id="discs1"></div>
+                </div>
+                <div class="tower" id="tower2">
+                    <div class="tower-label">棒3</div>
+                    <div class="tower-base"></div>
+                    <div class="discs" id="discs2"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="button-section">
+            <button onclick="resetGame()" class="btn btn-primary">新しいゲーム</button>
+            <button onclick="showSolution()" class="btn btn-secondary">解法を見る</button>
+            <button onclick="toggleHelp()" class="btn btn-info">ヘルプ</button>
+        </div>
+
+        <div id="helpModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close" onclick="toggleHelp()">&times;</span>
+                <h2>ハノイの塔について</h2>
+                <p>ハノイの塔は、古いパズルゲームです。インドの寺院にあるという伝説があります。</p>
+                <h3>遊び方</h3>
+                <ol>
+                    <li>棒1に積み重ねられたすべてのリングを棒3に移動させます</li>
+                    <li>一度に1つのリングだけ移動できます</li>
+                    <li>大きなリングの上に小さなリングしか置けません</li>
+                </ol>
+                <h3>💡 ヒント</h3>
+                <p>n個のリングを移動するのに必要な最小手数は <strong>2<sup>n</sup>-1</strong> です。</p>
+                <ul>
+                    <li>3個のリング → 7手</li>
+                    <li>4個のリング → 15手</li>
+                    <li>5個のリング → 31手</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
