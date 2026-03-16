@@ -276,6 +276,13 @@ function showSolution() {
     }
 }
 
+function autoMode() {
+    if (game && !game.isSolving) {
+        game.init();
+        game.showSolution();
+    }
+}
+
 function toggleHelp() {
     const modal = document.getElementById('helpModal');
     modal.classList.toggle('hidden');
